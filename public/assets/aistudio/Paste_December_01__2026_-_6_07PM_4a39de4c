@@ -1,0 +1,1642 @@
+# LIFETWIN AI
+## YOUR BODY. YOUR DATA. YOUR INTELLIGENCE.
+### COMPLETE WEBSITE RECONSTRUCTION AND DEVELOPMENT MASTER PROMPT
+
+---
+
+# 0. PROJECT INSTRUCTIONS — READ BEFORE STARTING
+
+You are going to develop a complete, premium, production-oriented AI-powered personal health intelligence website called **LIFETWIN AI**.
+
+This project is being developed in a NEW Google AI Studio account because the credits in my previous account were exhausted.
+
+I previously worked on LifeTwin AI in another Google AI Studio account. I am now rebuilding the website in this new account.
+
+I will provide the SAME existing:
+
+- Supabase Project URL.
+- Supabase Anon / Publishable Key.
+- Supabase Service Role Key, where backend access requires it.
+- Gemini API credentials, if required.
+- ElevenLabs API Key.
+
+These credentials will connect this new application to my PREVIOUSLY CREATED SUPABASE PROJECT.
+
+**IMPORTANT: THE DATABASE ALREADY EXISTS.**
+
+It contains previously imported health records, user information, smartwatch information and potentially other application data.
+
+Your job is to build the NEW APPLICATION while preserving and reusing the EXISTING BACKEND DATA.
+
+Do not create a new Supabase project.
+
+Do not reset the existing database.
+
+Do not replace the existing health records.
+
+Do not assume that the previous application's source code is available in this new Google AI Studio project.
+
+You must build the application from scratch while recreating the previous LifeTwin AI product experience described in this specification.
+
+The final website must feel like a complete, professionally developed software product, not a basic AI-generated dashboard or a static UI prototype.
+
+---
+
+# 1. PRODUCT IDENTITY
+
+**Product Name:** LifeTwin AI
+
+**Tagline:** Your Body. Your Data. Your Intelligence.
+
+**Product Category:** AI-powered Personal Health Intelligence Platform.
+
+## Core Concept
+
+LifeTwin AI creates an intelligent digital representation of an individual's health and lifestyle using real-world personal data.
+
+It combines:
+
+- Smartwatch data.
+- Historical health records.
+- Personal activity information.
+- Hardware sensor data.
+- Artificial intelligence.
+- Interactive 3D visualization.
+- Lifestyle experimentation.
+- Voice-based interaction.
+
+The system should help individuals understand their bodies, discover patterns, explore historical changes and make better-informed lifestyle decisions.
+
+This is not simply a fitness tracking website.
+
+It is a personal health intelligence ecosystem.
+
+## Core architecture
+
+REAL-WORLD DATA
+↓
+DATA COLLECTION AND IMPORT
+↓
+SECURE BACKEND
+↓
+EXISTING SUPABASE DATABASE
+↓
+GEMINI AI INTELLIGENCE
+↓
+PERSONALIZED ANALYSIS
+↓
+DIGITAL TWIN AND HEALTH EXPERIENCES
+
+---
+
+# 2. DEVELOPMENT PHILOSOPHY
+
+Follow these principles throughout development.
+
+1. Functionality is more important than decorative UI.
+2. Every important button must perform its intended action.
+3. Every metric must originate from genuine records or clearly identified calculations.
+4. Every feature must be connected to the correct backend services.
+5. Every authenticated user must see their own data.
+6. Never use fake health readings to fill empty dashboards.
+7. Never display unavailable metrics as if they were collected.
+8. Preserve the existing Supabase database.
+9. Never expose API keys in frontend code.
+10. Build reusable components and maintainable architecture.
+11. Avoid unnecessary complexity.
+12. Make the application responsive.
+13. Test integrations rather than claiming that they work.
+14. Do not silently replace an unavailable integration with mock data.
+
+If something cannot be implemented because an API, permission or configuration is unavailable, explain the limitation and continue implementing the remaining functionality.
+
+---
+
+# 3. TECHNOLOGY STACK
+
+Use the following technology stack.
+
+## Frontend
+
+- React.
+- TypeScript.
+- Vite.
+- Tailwind CSS.
+- Reusable component architecture.
+- React Router.
+- Three.js.
+- Recharts or an appropriate charting library.
+- Lucide icons.
+
+## Backend
+
+- Node.js.
+- Express 4.
+- TypeScript where appropriate.
+- REST API architecture.
+- Secure middleware.
+- Input validation.
+
+## Database and Authentication
+
+- Existing Supabase project.
+- Supabase PostgreSQL.
+- Supabase Auth.
+- Supabase Row Level Security.
+- Supabase Storage only where genuinely needed.
+
+## AI
+
+- Google Gemini as the primary intelligence engine.
+
+## Voice
+
+- ElevenLabs for speech recognition and speech generation.
+
+## Visualization
+
+- Three.js for the 3D Digital Twin.
+- Interactive historical charts.
+- Responsive data tables.
+- Timeline visualizations.
+
+Use stable, compatible package versions.
+
+Do not introduce unnecessary libraries.
+
+---
+
+# 4. EXISTING SUPABASE PROJECT — CRITICAL REQUIREMENT
+
+I will provide the previous Supabase credentials through the new project's secure environment configuration.
+
+Use those credentials to connect to the existing project.
+
+## Required environment variables
+
+Frontend configuration:
+
+VITE_SUPABASE_URL
+VITE_SUPABASE_ANON_KEY
+
+Backend configuration:
+
+SUPABASE_URL
+SUPABASE_SERVICE_ROLE_KEY
+GEMINI_API_KEY
+ELEVENLABS_API_KEY
+
+Use the correct environment configuration mechanism supported by the actual development environment.
+
+The service-role key must remain server-side only.
+
+Do not expose secrets through:
+
+- Browser JavaScript.
+- Frontend environment variables.
+- API responses.
+- Console logs.
+- Error messages.
+- Source maps.
+- Git commits.
+
+If a required secret is missing, report its variable name without requesting that I paste the secret into publicly visible chat.
+
+## Before building database-dependent functionality
+
+Inspect the actual existing Supabase project.
+
+Identify:
+
+- Existing tables.
+- Existing columns.
+- Existing relationships.
+- Existing authentication configuration.
+- Existing user profiles.
+- Existing health records.
+- Existing device information.
+- Existing import batches.
+- Existing import reports.
+- Existing indexes.
+- Existing RLS policies.
+- Existing database functions, if any.
+
+Do not assume table names.
+
+Map the existing schema to the new application's data layer.
+
+Create a compatibility layer or mapping functions if the old schema uses different names.
+
+## Database preservation rules
+
+Absolutely do not:
+
+- Drop existing tables.
+- Truncate existing tables.
+- Delete existing health records.
+- Delete existing users.
+- Reset authentication.
+- Recreate the database.
+- Replace existing policies blindly.
+- Overwrite previous imports.
+
+If schema changes are necessary, propose additive migrations.
+
+Preserve existing relationships and data.
+
+Do not execute destructive migrations without my explicit approval.
+
+## First database verification
+
+Before building the rest of the website, verify:
+
+1. Supabase connection.
+2. Authentication connectivity.
+3. Existing user retrieval.
+4. Existing health-record retrieval.
+5. User ownership.
+6. RLS access.
+7. Historical record retrieval.
+
+The new application must be able to access previously imported data without asking me to import everything again.
+
+---
+
+# 5. COMPLETE USER JOURNEY
+
+Build the website using this onboarding sequence.
+
+## SCREEN 1 — LANDING PAGE
+
+Create a professional landing page for LifeTwin AI.
+
+Include:
+
+- Product branding.
+- Main tagline.
+- Premium hero section.
+- Explanation of the product.
+- Feature previews.
+- How it works.
+- Device integration explanation.
+- Privacy and security section.
+- Login button.
+- Get Started button.
+
+The landing page must feel like a serious technology product.
+
+Do not make it look like a generic SaaS template.
+
+## SCREEN 2 — AUTHENTICATION
+
+Integrate Supabase authentication.
+
+Implement:
+
+- Sign up.
+- Login.
+- Logout.
+- Password validation.
+- Session management.
+- Protected routes.
+- Authentication error handling.
+- Persistent login.
+
+Existing registered users must be able to log in using their previous accounts.
+
+Do not create duplicate user records unnecessarily.
+
+## SCREEN 3 — USER PROFILE SETUP
+
+Collect necessary basic user details.
+
+Save them to the existing Supabase profile structure.
+
+If profile information already exists, retrieve and display it.
+
+Do not force existing users to repeat onboarding.
+
+## SCREEN 4 — DEVICE CONNECTION
+
+Display three connection options.
+
+### A. SMARTWATCH
+
+Support appropriate integrations:
+
+- Android Health Connect.
+- Supported smartwatch manufacturer APIs.
+- Compatible Android companion application.
+- Google Takeout ZIP archive imports.
+- Existing device integrations where available.
+
+Display:
+
+- Device name.
+- Connection status.
+- Available metrics.
+- Last synchronization.
+- Data source.
+- Historical records.
+- Import history.
+
+Distinguish live connection, periodic synchronization and historical imports.
+
+### B. HARDWARE SENSOR
+
+Support the ESP32-based prototype using:
+
+- ESP32 DevKit V1.
+- MAX30102 sensor.
+- Wi-Fi connectivity.
+- Secure backend communication.
+
+Receive genuine sensor readings.
+
+Display limitations of experimental sensor measurements.
+
+### C. CONTINUE WITHOUT DEVICE
+
+Allow users to access the platform without connecting hardware.
+
+Show an honest empty state until genuine data becomes available.
+
+---
+
+# 6. MAIN APPLICATION STRUCTURE
+
+After authentication and onboarding, display the main dashboard.
+
+There must be EXACTLY FIVE PRIMARY FEATURE DESTINATIONS.
+
+1. AI ASSISTANT.
+2. INTERACTIVE 3D DIGITAL TWIN.
+3. TIME TRAVEL DIGITAL TWIN.
+4. PERSONAL EXPERIMENT LAB.
+5. AI INSIGHTS.
+
+The Global Voice Assistant must be accessible throughout the authenticated application.
+
+Device Connection, Profile, Notifications and Settings should be accessible through secondary navigation.
+
+Do not add unnecessary primary modules.
+
+## Main navigation
+
+Create a clean, premium navigation system.
+
+Suggested structure:
+
+- Dashboard.
+- AI Assistant.
+- Digital Twin.
+- Time Travel.
+- Experiment Lab.
+- AI Insights.
+
+Secondary navigation:
+
+- Devices.
+- Notifications.
+- Profile.
+- Settings.
+- Logout.
+
+Make the navigation responsive.
+
+Use a collapsible sidebar on desktop and an appropriate mobile navigation layout.
+
+---
+
+# 7. DASHBOARD
+
+The dashboard must give users a meaningful overview of their actual available health information.
+
+Display:
+
+- Personalized welcome.
+- Current available metrics.
+- Latest measurements.
+- Historical trends.
+- Recent activity.
+- Device connection status.
+- Latest AI-generated insights.
+- Recent experiments.
+- Quick navigation to the five main features.
+
+Metric cards should be dynamically generated based on actual available records.
+
+Potential metrics include:
+
+- Heart Rate.
+- SpO2.
+- Steps.
+- Distance.
+- Calories.
+- Sleep.
+- Active Minutes.
+- Heart Points.
+- Weight.
+- Speed.
+
+Only display metrics that genuinely exist for the authenticated user.
+
+Each card should include:
+
+- Actual value.
+- Unit.
+- Measurement timestamp.
+- Source.
+- Historical comparison where possible.
+
+Do not show fake values.
+
+---
+
+# 8. FEATURE ONE — AI ASSISTANT
+
+Create an intelligent personal AI assistant powered by Gemini.
+
+This is the primary conversational intelligence interface.
+
+## Capabilities
+
+The assistant should understand and analyze the user's genuine personal data.
+
+Support:
+
+- Heart-rate analysis.
+- SpO2 analysis.
+- Sleep analysis when available.
+- Activity analysis.
+- Historical comparisons.
+- Personal trends.
+- Experiment results.
+- Lifestyle observations.
+- Wellness recommendations.
+
+## Example queries
+
+"How was my heart rate yesterday?"
+
+"Compare my activity this week and last week."
+
+"Show my SpO2 history."
+
+"What is my most active day?"
+
+"Analyze my health records from the last month."
+
+"Have my recorded activity levels changed?"
+
+"Summarize my available health data."
+
+## Backend workflow
+
+USER QUESTION
+↓
+AUTHENTICATED BACKEND
+↓
+RETRIEVE RELEVANT SUPABASE RECORDS
+↓
+PREPARE VERIFIED CONTEXT
+↓
+GEMINI ANALYSIS
+↓
+RETURN PERSONALIZED ANSWER
+
+Gemini must not invent personal readings.
+
+It must identify missing information.
+
+For important findings, include the time period and supporting data.
+
+Distinguish actual measurements from calculations and interpretations.
+
+Do not diagnose medical conditions.
+
+Create a polished conversational interface with:
+
+- Chat history.
+- Message timestamps.
+- Loading indicators.
+- Suggested questions.
+- Clear conversation action.
+- Error handling.
+- Responsive design.
+
+---
+
+# 9. FEATURE TWO — INTERACTIVE 3D DIGITAL TWIN
+
+This must be one of the most visually impressive features of LifeTwin AI.
+
+Create a realistic, interactive three-dimensional human body model.
+
+Use Three.js or an appropriate 3D rendering framework.
+
+## Visual experience
+
+The model should:
+
+- Rotate.
+- Zoom.
+- Respond to user interaction.
+- Display metric-specific visual indicators.
+- Support different visualization modes.
+- Use smooth animations.
+- Work on mobile and desktop.
+
+## Health visualization
+
+Show only information supported by actual records.
+
+Possible visualizations:
+
+- Heart-rate indicator.
+- Activity indicator.
+- Sleep and recovery information when available.
+- Historical metric trends.
+- Measurement status.
+- Selected date's readings.
+
+When a user selects a measurement, display:
+
+- Metric name.
+- Actual value.
+- Unit.
+- Timestamp.
+- Data source.
+- Historical graph.
+
+Use subtle animations and premium visual effects.
+
+Do not claim to visualize actual internal organ health.
+
+Do not invent physiological conditions.
+
+The Digital Twin should change according to genuine measurements and selected historical dates.
+
+---
+
+# 10. FEATURE THREE — TIME TRAVEL DIGITAL TWIN
+
+Create a historical exploration interface.
+
+Users must be able to explore their previous health information.
+
+## Time controls
+
+Support:
+
+- Day selection.
+- Week selection.
+- Month selection.
+- Custom date range.
+- Previous and next navigation.
+- Historical comparisons.
+
+## Historical visualization
+
+For each selected date or period:
+
+- Retrieve genuine records.
+- Update the Digital Twin.
+- Display available metrics.
+- Display historical charts.
+- Compare against another period.
+- Show measurement timestamps.
+
+Example:
+
+A user selects November 20.
+
+The Digital Twin should display the genuine records available for November 20.
+
+If no readings exist, show:
+
+"No recorded data is available for this date."
+
+Never generate missing historical readings.
+
+---
+
+# 11. FEATURE FOUR — PERSONAL EXPERIMENT LAB
+
+Create a lifestyle experimentation environment.
+
+Users can create personal experiments to observe how their lifestyle changes relate to their recorded metrics.
+
+## Example experiments
+
+- Sleep earlier.
+- Walk more every day.
+- Maintain a consistent sleep schedule.
+- Reduce sedentary time.
+- Improve activity consistency.
+
+## Experiment creation
+
+Allow users to configure:
+
+- Experiment name.
+- Description.
+- Target.
+- Duration.
+- Start date.
+- End date.
+- Relevant metrics.
+
+## Experiment workflow
+
+1. Create an experiment.
+2. Retrieve a genuine baseline from historical records.
+3. Track actual measurements during the experiment.
+4. Compare baseline and follow-up periods.
+5. Display charts.
+6. Generate Gemini explanations.
+7. Show experiment completion status.
+
+If there is insufficient historical data, explain that the baseline cannot yet be established.
+
+Do not fabricate baseline measurements.
+
+Do not claim that a lifestyle change caused a measured difference without adequate evidence.
+
+Preserve existing experiment records if the database already contains them.
+
+---
+
+# 12. FEATURE FIVE — AI INSIGHTS
+
+This is a dedicated historical health data analytics environment.
+
+**IMPORTANT: AI INSIGHTS MUST DISPLAY ONLY GENUINE DATA IMPORTED THROUGH GOOGLE TAKEOUT ZIP ARCHIVES.**
+
+Do not mix:
+
+- Mock readings.
+- Demo data.
+- Unverified sensor readings.
+- Manually entered measurements.
+- Other unrelated sources.
+
+Use the actual imported-data provenance to filter the records.
+
+## Dynamic metric discovery
+
+Automatically discover which metric categories are present.
+
+Previously inspected Fastrack Volt S1 data contained:
+
+- Heart Rate.
+- SpO2.
+- Steps.
+- Distance.
+- Calories.
+- Move Minutes.
+- Heart Points.
+- Heart Minutes.
+- Speed.
+- Weight.
+
+Blood Pressure and usable Sleep records were not found in the previously inspected archive.
+
+These are observations about the previous archive, not permanent limitations.
+
+Future ZIP files may contain different categories.
+
+The system must discover and display only available, valid metrics.
+
+## Overview section
+
+Display:
+
+- Total imported records.
+- Total metric categories.
+- Historical date range.
+- Imported devices.
+- Import batches.
+- Last successful import.
+
+## Metric-specific analytics
+
+For each available metric:
+
+- Historical charts.
+- Actual measurement records.
+- Minimum.
+- Maximum.
+- Average where meaningful.
+- Daily summaries where supported.
+- Weekly summaries where supported.
+- Monthly summaries where supported.
+- Measurement timestamps.
+- Source information.
+
+## Filters
+
+Implement:
+
+- Date range.
+- Metric category.
+- Source device.
+- Import batch.
+- Time period.
+
+## Data table
+
+Display:
+
+- Timestamp.
+- Metric.
+- Value.
+- Unit.
+- Device/source.
+- Import batch.
+
+Add sorting and pagination.
+
+Allow CSV export.
+
+## Gemini Insights
+
+Generate insights using actual imported records.
+
+Examples:
+
+- Heart-rate pattern analysis.
+- SpO2 history.
+- Daily activity comparison.
+- Step trends.
+- Distance analysis.
+- Calories.
+- Weight trends when available.
+- Missing measurement periods.
+- Historical changes.
+
+Each important AI insight must be traceable to supporting records.
+
+Never generate a measurement simply to fill a graph.
+
+---
+
+# 13. GOOGLE TAKEOUT ZIP IMPORT SYSTEM
+
+This is a critical feature.
+
+Implement a robust ZIP importer compatible with the Google Takeout archives previously used in LifeTwin AI.
+
+The interface must provide:
+
+- ZIP upload.
+- File validation.
+- Processing status.
+- Import progress.
+- Import report.
+- Historical date range.
+- Device/source detection.
+- Duplicate detection.
+- Error reporting.
+
+## Supported data structure
+
+My archive includes JSON objects similar to:
+
+{
+  "Data Source": "raw:com.google.heart_rate.bpm:com.titan.fastrack.reflex:Fastrack Smart:FT_38136::health_platform",
+  "Data Points": [
+    {
+      "fitValue": [
+        {
+          "value": {
+            "fpVal": 85
+          }
+        }
+      ],
+      "originDataSourceId": "",
+      "endTimeNanos": 1795630440000000000,
+      "dataTypeName": "com.google.heart_rate.bpm",
+      "startTimeNanos": 1795630440000000000
+    }
+  ]
+}
+
+Support:
+
+- Data Source.
+- Data Points.
+- fitValue.
+- value.fpVal.
+- value.intVal.
+- startTimeNanos.
+- endTimeNanos.
+- dataTypeName.
+- originDataSourceId.
+
+## Metric identifiers
+
+Heart Rate:
+
+com.google.heart_rate.bpm
+
+SpO2:
+
+com.google.oxygen_saturation
+
+Steps:
+
+com.google.step_count.delta
+
+Distance:
+
+com.google.distance.delta
+
+Calories:
+
+com.google.calories.expended
+
+Active Minutes:
+
+com.google.active_minutes
+
+Heart Minutes:
+
+com.google.heart_minutes
+
+Weight:
+
+com.google.weight
+
+Height:
+
+com.google.height
+
+Speed:
+
+com.google.speed
+
+Also support valid sleep record types and other discoverable Google Health Connect metrics.
+
+Support correct units and appropriate numeric extraction.
+
+Handle timestamps stored in nanoseconds without losing precision.
+
+Preserve original timestamps and timezone information.
+
+## Device detection
+
+Extract device information from Data Source and other source metadata.
+
+For example:
+
+Fastrack Volt S1.
+
+Do not hardcode the device name.
+
+Detect it from the uploaded archive.
+
+## Duplicate handling
+
+Repeated uploads must not create duplicate records.
+
+Use an appropriate combination of:
+
+- Source identifier.
+- Metric.
+- Timestamp.
+- Value.
+- Original record identifier.
+- User ID.
+
+Preserve genuine distinct measurements.
+
+Do not discard legitimate raw measurements just because aggregate measurements exist.
+
+Re-uploading the same ZIP must be idempotent.
+
+If a previous import skipped valid records because they were unsupported, improved parser versions should be able to import them later.
+
+Never delete existing records during re-import.
+
+## Import report
+
+After every import, display:
+
+- Archive name.
+- Import time.
+- Files discovered.
+- Files processed.
+- Unsupported files.
+- Empty files.
+- Valid records.
+- Imported records.
+- Duplicate records.
+- Invalid records.
+- Records grouped by metric.
+- Records grouped by source/device.
+- Historical date range.
+- Reasons for skipped files.
+
+## ZIP security
+
+Implement:
+
+- ZIP signature validation.
+- File size limits.
+- Entry-count limits.
+- Uncompressed-size limits.
+- Path traversal protection.
+- Symlink rejection.
+- Safe extraction.
+- JSON validation.
+- Authenticated processing.
+- User-specific data insertion.
+- Rate limits.
+
+Do not trust filenames or archive contents.
+
+---
+
+# 14. GLOBAL ELEVENLABS VOICE ASSISTANT
+
+Implement a persistent Global Voice Assistant.
+
+This must be accessible on EVERY authenticated page.
+
+It is not restricted to the AI Assistant page.
+
+## Architecture
+
+GEMINI = INTELLIGENCE AND REASONING
+
+ELEVENLABS = SPEECH RECOGNITION AND VOICE GENERATION
+
+SUPABASE = PERSONAL DATA
+
+LIFETWIN AI BACKEND = INTEGRATION AND ORCHESTRATION
+
+## Global interface
+
+Create a floating assistant button at the bottom-right corner.
+
+When clicked, open a conversational voice panel.
+
+The assistant must remain available when users navigate between pages.
+
+Mount only one assistant instance inside the authenticated application layout.
+
+Preserve conversation state across navigation.
+
+## Voice functionality
+
+Implement:
+
+- Microphone activation.
+- Start recording.
+- Stop recording.
+- Speech-to-text.
+- Gemini response generation.
+- Text-to-speech.
+- Voice selection.
+- Voice preview.
+- Replay.
+- Stop playback.
+- Text fallback.
+- Listening animation.
+- Processing animation.
+- Speaking animation.
+- Permission handling.
+- Retry handling.
+- Network error handling.
+
+## ElevenLabs backend
+
+Create:
+
+GET /api/voice/voices
+
+POST /api/voice/stt
+
+POST /api/voice/tts
+
+Use the current official ElevenLabs API documentation.
+
+Read the key from:
+
+process.env.ELEVENLABS_API_KEY
+
+Never expose the key in frontend code.
+
+Do not print or log the key.
+
+## Gemini conversation workflow
+
+USER SPEAKS
+↓
+ELEVENLABS SPEECH RECOGNITION
+↓
+TRANSCRIBED TEXT
+↓
+GEMINI REQUEST
+↓
+AUTHENTICATED SUPABASE DATA RETRIEVAL
+↓
+PERSONALIZED RESPONSE
+↓
+ELEVENLABS TEXT-TO-SPEECH
+↓
+AUDIO PLAYBACK
+
+## Page awareness
+
+The assistant must understand the current page.
+
+Supported contexts:
+
+- Dashboard.
+- AI Assistant.
+- Digital Twin.
+- Time Travel.
+- Experiment Lab.
+- AI Insights.
+- Device Connection.
+- Profile.
+- Settings.
+
+## Navigation commands
+
+Support natural language navigation.
+
+Examples:
+
+"Open my Digital Twin."
+
+"Take me to AI Insights."
+
+"Open the Experiment Lab."
+
+"Show my imported health data."
+
+"Go to my dashboard."
+
+"Open my profile."
+
+Use the application's existing router.
+
+Require confirmation for sensitive or destructive actions.
+
+## Example conversations
+
+User:
+
+"How was my heart rate yesterday?"
+
+Assistant:
+
+Retrieve yesterday's genuine heart-rate records and explain the result.
+
+User:
+
+"Open my SpO2 insights."
+
+Assistant:
+
+Navigate to the appropriate AI Insights section.
+
+User:
+
+"Compare my activity with last week."
+
+Assistant:
+
+Retrieve actual records for both periods and compare them.
+
+Do not generate fake voice transcripts or fake health data.
+
+If ElevenLabs credentials are unavailable, keep the text-based AI Assistant functional and report that voice functionality requires configuration.
+
+---
+
+# 15. UI/UX DESIGN — PREMIUM PRODUCT EXPERIENCE
+
+The website must look like a professionally designed futuristic health technology platform.
+
+Avoid generic AI-generated website layouts.
+
+## Design direction
+
+Use:
+
+- Deep navy.
+- Black.
+- Electric blue.
+- Cyan accents.
+- Subtle gradients.
+- Controlled glowing effects.
+- Premium typography.
+- Modern card layouts.
+- Smooth transitions.
+- Elegant animations.
+- Beautiful charts.
+- Interactive 3D visualization.
+
+## Design requirements
+
+- Consistent spacing.
+- Strong visual hierarchy.
+- Premium dashboard.
+- Responsive layouts.
+- Accessible controls.
+- Loading skeletons.
+- Empty states.
+- Error states.
+- Toast notifications.
+- Modal dialogs where appropriate.
+- Smooth page transitions.
+- Light and dark theme compatibility.
+
+## Important
+
+Do not overcrowd the interface.
+
+Do not make every card glow.
+
+Use visual effects carefully.
+
+Keep information readable.
+
+The 3D Digital Twin should be a major visual attraction.
+
+The AI Insights page should feel like a serious analytics product.
+
+The Global Voice Assistant should feel naturally integrated into the experience.
+
+If screenshots or exported assets from my previous website are supplied, use them as the visual reference and preserve their design language.
+
+Do not invent exact visual details that you cannot inspect.
+
+---
+
+# 16. APPLICATION ARCHITECTURE
+
+Organize the application into reusable modules.
+
+Suggested structure:
+
+src/
+  app/
+  components/
+    common/
+    layout/
+    dashboard/
+    assistant/
+    digital-twin/
+    time-travel/
+    experiment-lab/
+    ai-insights/
+    voice/
+    devices/
+  pages/
+  hooks/
+  contexts/
+  services/
+    supabase/
+    gemini/
+    health-data/
+    elevenlabs/
+  utils/
+  types/
+  styles/
+
+server/
+  routes/
+  middleware/
+  services/
+  integrations/
+  parsers/
+  database/
+  validators/
+  tests/
+
+Use this as a starting structure, not a reason to duplicate existing implementation unnecessarily.
+
+Separate:
+
+- UI.
+- Business logic.
+- Data access.
+- AI integrations.
+- API routes.
+- Data parsing.
+- Validation.
+- Authentication.
+
+Use proper TypeScript types.
+
+Avoid huge monolithic components.
+
+---
+
+# 17. BACKEND API DESIGN
+
+Implement secure, modular endpoints.
+
+Examples:
+
+Authentication:
+- Existing Supabase Auth integration.
+
+Health data:
+- GET /api/health/summary
+- GET /api/health/metrics
+- GET /api/health/history
+- GET /api/health/sources
+
+ZIP import:
+- POST /api/import/zip
+- GET /api/import/history
+- GET /api/import/:id/report
+
+AI:
+- POST /api/ai/chat
+- POST /api/ai/insights
+- POST /api/ai/compare
+
+Experiments:
+- GET /api/experiments
+- POST /api/experiments
+- GET /api/experiments/:id
+- PATCH /api/experiments/:id
+
+Voice:
+- GET /api/voice/voices
+- POST /api/voice/stt
+- POST /api/voice/tts
+
+These are proposed routes. Adapt them to the actual implementation and existing database schema.
+
+Validate all incoming data.
+
+Authenticate protected requests.
+
+Enforce user-specific access.
+
+---
+
+# 18. PERFORMANCE AND RESPONSIVENESS
+
+The application should be efficient and responsive.
+
+Implement:
+
+- Lazy loading.
+- Code splitting.
+- Efficient chart rendering.
+- Pagination.
+- Database indexes where appropriate.
+- Query optimization.
+- Caching only where safe.
+- Debounced filters.
+- Optimized 3D rendering.
+- Proper loading states.
+
+The website must work on:
+
+- Desktop.
+- Laptop.
+- Tablet.
+- Mobile.
+
+Avoid rendering thousands of historical records at once.
+
+Use appropriate date-range queries.
+
+---
+
+# 19. HEALTH DATA PRIVACY AND SAFETY
+
+Health information is sensitive.
+
+Implement:
+
+- Authentication.
+- Row Level Security.
+- Secure backend access.
+- User isolation.
+- Minimal external data sharing.
+- Secret management.
+- Input validation.
+- Safe file processing.
+- Rate limiting.
+- Secure error handling.
+
+Never allow one user to access another user's health records.
+
+Send only the minimum necessary data to Gemini.
+
+Do not send health records to ElevenLabs unnecessarily.
+
+LifeTwin AI provides wellness information and personal data analysis, not medical diagnosis or emergency medical services.
+
+Clearly identify:
+
+- Actual measurements.
+- Calculated summaries.
+- AI interpretations.
+- Predictions or estimates.
+
+Do not present estimates as measured facts.
+
+---
+
+# 20. TESTING AND VERIFICATION
+
+Do not claim that a feature is complete just because its interface exists.
+
+Test actual functionality.
+
+## Supabase
+
+- Verify existing project connection.
+- Verify authentication.
+- Verify existing user retrieval.
+- Verify health records.
+- Verify user isolation.
+- Verify RLS.
+- Verify existing records remain intact.
+
+## ZIP importer
+
+- Validate actual ZIP uploads.
+- Validate nested JSON files.
+- Extract heart-rate records.
+- Extract SpO2 records.
+- Extract other available metrics.
+- Validate timestamps.
+- Validate device detection.
+- Validate duplicate prevention.
+- Validate repeated imports.
+- Validate import reports.
+- Verify Supabase persistence.
+
+Use my actual ZIP archive if I provide it.
+
+Do not claim that the entire archive was tested if it was not available.
+
+## AI
+
+- Verify Gemini API connectivity.
+- Verify actual Supabase data retrieval.
+- Verify AI Assistant.
+- Verify AI Insights.
+- Verify historical comparisons.
+- Verify experiment analysis.
+- Verify missing-data behavior.
+
+## Digital Twin
+
+- Verify 3D rendering.
+- Verify controls.
+- Verify genuine measurement updates.
+- Verify historical date updates.
+- Verify responsive behavior.
+
+## Voice
+
+- Verify ElevenLabs configuration.
+- Verify voice listing.
+- Verify STT.
+- Verify TTS.
+- Verify audio playback.
+- Verify microphone permissions.
+- Verify Gemini responses.
+- Verify navigation.
+- Verify persistence across routes.
+
+## Build
+
+Run:
+
+npm run build
+
+Run TypeScript checks.
+
+Run available backend tests.
+
+Fix build errors.
+
+Do not leave broken imports, missing components or non-functional navigation.
+
+---
+
+# 21. DEVELOPMENT EXECUTION STRATEGY
+
+Build the project systematically.
+
+Do not try to generate every feature in one uncontrolled operation.
+
+## PHASE 1 — PROJECT FOUNDATION
+
+- Initialize the new application.
+- Configure React and TypeScript.
+- Configure Vite and Tailwind.
+- Configure backend.
+- Establish routing.
+- Establish environment configuration.
+- Create the design system.
+
+## PHASE 2 — SUPABASE RECONNECTION
+
+- Connect the existing Supabase project.
+- Inspect the database.
+- Verify existing users.
+- Verify historical health records.
+- Map the existing schema.
+- Preserve existing data.
+
+Do not proceed with database-dependent features until this works.
+
+## PHASE 3 — AUTHENTICATION AND ONBOARDING
+
+- Landing page.
+- Login.
+- Registration.
+- Profile setup.
+- Device connection.
+
+## PHASE 4 — DATA ENGINE
+
+- Health data services.
+- ZIP importer.
+- Data normalization.
+- Timestamp handling.
+- Duplicate protection.
+- Historical queries.
+- Import reporting.
+
+## PHASE 5 — CORE APPLICATION
+
+Build all five primary destinations.
+
+- AI Assistant.
+- Interactive 3D Digital Twin.
+- Time Travel Digital Twin.
+- Personal Experiment Lab.
+- AI Insights.
+
+## PHASE 6 — GLOBAL VOICE ASSISTANT
+
+- ElevenLabs.
+- Gemini.
+- Microphone.
+- Speech recognition.
+- Speech generation.
+- Page awareness.
+- Navigation.
+- Conversation persistence.
+
+## PHASE 7 — QUALITY AND TESTING
+
+- Integration testing.
+- UI testing.
+- Database testing.
+- Authentication testing.
+- Security checks.
+- Build verification.
+- Responsive testing.
+
+---
+
+# 22. IMPORTANT GOOGLE AI STUDIO WORKING INSTRUCTIONS
+
+Follow these instructions throughout the development process.
+
+1. First inspect the actual available project environment.
+2. Identify what can be implemented directly in Google AI Studio.
+3. Identify the necessary secrets and integrations.
+4. Connect to my existing Supabase project.
+5. Verify that historical data is accessible.
+6. Create the complete application architecture.
+7. Implement real functionality.
+8. Do not silently skip requirements.
+9. Do not replace actual integrations with dummy data.
+10. Do not claim successful API connections without testing them.
+11. Do not repeatedly recreate files unnecessarily.
+12. Keep the project buildable after each development phase.
+13. Fix errors before proceeding.
+14. Preserve existing database data.
+15. Clearly explain when an external permission, credential or deployment step is needed.
+
+If the environment requires an action that only I can perform, give me exact instructions.
+
+If a feature requires a separate Android application or hardware, explain the necessary integration rather than pretending that a website alone can directly access the device.
+
+When you reach an output or context limit, provide a concise checkpoint containing:
+
+- Completed phases.
+- Files created.
+- Integrations verified.
+- Remaining tasks.
+- Current errors.
+- Exact next development step.
+
+Continue from that checkpoint in the next interaction without rebuilding completed functionality.
+
+---
+
+# 23. FINAL PRODUCT REQUIREMENTS
+
+The finished LifeTwin AI application must contain:
+
+### Core experience
+
+- Premium landing page.
+- Authentication.
+- User profile.
+- Device connection.
+- Real-time and historical data architecture.
+- Responsive dashboard.
+
+### Five main features
+
+1. AI Assistant.
+2. Interactive 3D Digital Twin.
+3. Time Travel Digital Twin.
+4. Personal Experiment Lab.
+5. AI Insights.
+
+### Integrations
+
+- Existing Supabase project.
+- Existing historical health records.
+- Gemini.
+- ElevenLabs.
+- Google Takeout ZIP importer.
+- ESP32 sensor integration architecture.
+- Supported smartwatch integration architecture.
+
+### Global experience
+
+- Persistent Global Voice Assistant.
+- Context-aware conversations.
+- Voice navigation.
+- Responsive interface.
+- Light and dark themes.
+- Secure personal data.
+
+---
+
+# 24. FINAL PRODUCT VISION
+
+LifeTwin AI should feel like a next-generation personal health intelligence platform.
+
+A user should be able to:
+
+1. Connect their devices or import their existing historical records.
+2. See their genuine health information in one place.
+3. Ask Gemini questions about their personal data.
+4. Explore their body through an interactive 3D Digital Twin.
+5. Travel through their historical health information.
+6. Run lifestyle experiments.
+7. Discover patterns through AI Insights.
+8. Control the experience through a global voice assistant.
+
+The system must connect every experience to the correct source of personal information.
+
+**GEMINI IS THE BRAIN.**
+
+**ELEVENLABS IS THE VOICE.**
+
+**SUPABASE IS THE PERSONAL DATA FOUNDATION.**
+
+**THE DIGITAL TWIN IS THE VISUAL REPRESENTATION.**
+
+**LIFETWIN AI IS THE COMPLETE INTELLIGENCE ECOSYSTEM.**
+
+Build this as a real, functional, secure, premium software product.
+
+Do not settle for a static prototype.
+
+Do not fabricate health information.
+
+Do not lose my previous records.
+
+Do not create a replacement database.
+
+Do not simplify the five core features.
+
+Build the complete LifeTwin AI experience.
+
+# LIFETWIN AI
+## YOUR BODY. YOUR DATA. YOUR INTELLIGENCE.
+
+Understand your body.
+
+Explore your history.
+
+Discover your patterns.
+
+Experiment with your lifestyle.
+
+Evolve with intelligence.

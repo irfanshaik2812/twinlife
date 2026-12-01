@@ -1,0 +1,16 @@
+
+#!/bin/sh
+
+echo ""
+echo "======================================"
+echo "   wHACKIEST AI COMMIT CLASSIFIER"
+echo "======================================"
+
+MESSAGE_FILE="$(git rev-parse --git-path whackiest-message)"
+
+node tools/whackiest/commit-classifier.js "$MESSAGE_FILE"
+
+if [ $? -ne 0 ]; then
+    echo "Commit cancelled or classification failed."
+    exit 1
+fi

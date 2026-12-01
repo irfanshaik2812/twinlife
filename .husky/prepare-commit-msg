@@ -1,0 +1,14 @@
+
+#!/bin/sh
+
+MESSAGE_FILE="$(git rev-parse --git-path whackiest-message)"
+
+if [ -f "$MESSAGE_FILE" ]; then
+
+    if [ -z "$2" ]; then
+        cat "$MESSAGE_FILE" > "$1"
+        echo "wHACKIEST commit message inserted."
+    fi
+
+    rm -f "$MESSAGE_FILE"
+fi

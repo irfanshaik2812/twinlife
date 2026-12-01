@@ -1,0 +1,6 @@
+{
+  "name": "LifeTwin AI",
+  "description": "Your Body. Your Data. Your Intelligence. AI-powered personal health intelligence platform with interactive 3D Digital Twin, Time Travel analytics, Experiment Lab, Google Takeout ZIP import, and Gemini + ElevenLabs voice assistant.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
